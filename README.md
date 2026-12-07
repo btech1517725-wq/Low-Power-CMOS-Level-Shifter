@@ -1,5 +1,8 @@
 # Low-Power CMOS Level Shifter Design and Performance Analysis using eSim
-
+![Tool](https://shields.io)
+![Simulator](https://shields.io)
+![Domain](https://shields.io)
+![Status](https://shields.io)
 ## 📌 Abstract
 With the continuous scaling of CMOS technology, modern System-on-Chip (SoC) architectures employ multiple supply voltage domains (Multi-\(V_{DD}\)) to optimize power consumption and performance. Interfacing low-voltage digital core logic (\(1.2\text{ V}\)) with high-voltage I/O peripherals (\(3.3\text{ V}\)) requires efficient voltage level translation without introducing static short-circuit current. 
 
@@ -87,7 +90,8 @@ All timing and power metrics were extracted directly from Ngspice transient simu
 ![Output Waveform](waveform.png)
 
 ---
-
+### 3. Ngspice Simulation & `.meas` Console Output
+![Simulation Results](Screenshot%202026-12-08%20003046.png)
 ## 💡 Key Advantages & Applications
 
 ### Advantages
@@ -153,10 +157,6 @@ All timing and power metrics were extracted directly from Ngspice transient simu
 | **M4** | PMOS | Internal Node A | $V_{OUT}$ | $V_{DDH}$ ($3.3\text{ V}$) | Output pull-up driver |
 | **M5** | NMOS | `IN` (`V2`) | Internal Node A | `GND` | Differential pull-down (Left) |
 | **M6** | NMOS | $\overline{IN}$ | $V_{OUT}$ | `GND` | Differential pull-down (Right) |
-![Tool](https://shields.io)
-![Simulator](https://shields.io)
-![Domain](https://shields.io)
-![Status](https://shields.io)
 ## 🙏 Acknowledgement
 * Circuit design and simulation performed using **eSim**, an open-source EDA tool 
 * Guided by standard VLSI low-power multi-$V_{DD}$ design methodologies.
