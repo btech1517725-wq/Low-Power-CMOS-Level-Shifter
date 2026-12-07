@@ -136,3 +136,31 @@ All timing and power metrics were extracted directly from Ngspice transient simu
 * Layout design and post-layout parasitic extraction (PEX) using **Magic VLSI** and **Netgen** (LVS verification).
 * Monte Carlo process-voltage-temperature (PVT) corner analysis across `FF`, `SS`, `FS`, and `SF` corners.
 *
+## 🧩 Key Engineering Challenges & Solutions
+
+| Challenge Faced | Root Cause | Engineering Solution Applied |
+| :--- | :--- | :--- |
+| **Metastable Latching at $1.65\text{ V}$** | Pull-up PMOS ($3.3\text{ V}$) overpowered pull-down NMOS ($1.2\text{ V}$ gate drive) during state transitions. | Tuned NMOS transconductance ratio ($k'_n = 500\,\mu\text{A/V}^2$ vs. $k'_p = 50\,\mu\text{A/V}^2$) to ensure strong pull-down capability. |
+| **Static Short-Circuit Current** | Direct connection of $1.2\text{ V}$ logic to $3.3\text{ V}$ CMOS gate prevents full PMOS turn-off. | Implemented a cross-coupled DCVSL positive-feedback latch to completely isolate $V_{DDH}$ in steady states. |
+| **Automated Metric Extraction** | Manual cursor measurement on waveforms introduces human error. | Wrote embedded Ngspice `.meas` scripts to extract exact $t_r$, $t_f$, $t_{PLH}$, $t_{PHL}$, and average power. |
+## 🔌 Component & Pin Mapping
+
+| Component | Type | Gate Connection | Drain Connection | Source / Bulk | Role in Circuit |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **M1** | NMOS | `IN` (`V2`) | $\overline{IN}$ | `GND` | Input inverter pull-down |
+| **M2** | PMOS | `IN` (`V2`) | $\overline{IN}$ | $V_{DDL}$ ($1.2\text{ V}$) | Input inverter pull-up |
+| **M3** | PMOS | $V_{OUT}$ | Internal Node A | $V_{DDH}$ ($3.3\text{ V}$) | Cross-coupled feedback latch |
+| **M4** | PMOS | Internal Node A | $V_{OUT}$ | $V_{DDH}$ ($3.3\text{ V}$) | Output pull-up driver |
+| **M5** | NMOS | `IN` (`V2`) | Internal Node A | `GND` | Differential pull-down (Left) |
+| **M6** | NMOS | $\overline{IN}$ | $V_{OUT}$ | `GND` | Differential pull-down (Right) |
+![Tool](https://shields.io)
+![Simulator](https://shields.io)
+![Domain](https://shields.io)
+![Status](https://shields.io)
+## 🙏 Acknowledgement
+* Circuit design and simulation performed using **eSim**, an open-source EDA tool 
+* Guided by standard VLSI low-power multi-$V_{DD}$ design methodologies.
+
+## 👤 Author
+* **GitHub:** [@btech1517725-wq](https://github.com)
+*
