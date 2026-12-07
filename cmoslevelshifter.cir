@@ -1,0 +1,13 @@
+.title KiCad schematic
+U1 Net-_M2-Pad2_ plot_v1
+U2 Net-_M3-Pad1_ plot_v1
+M4 Net-_M3-Pad1_ Net-_M4-Pad2_ Net-_M4-Pad3_ Net-_M4-Pad3_ eSim_MOS_P
+v2 Net-_M2-Pad2_ GND pulse
+M1 Net-_M1-Pad1_ unconnected-_M1-Pad2_ GND GND eSim_MOS_N
+v1 Net-_v1-Pad1_ GND DC
+M2 Net-_M1-Pad1_ Net-_M2-Pad2_ Net-_v1-Pad1_ Net-_v1-Pad1_ eSim_MOS_P
+M6 Net-_M4-Pad2_ Net-_M3-Pad1_ Net-_M4-Pad3_ Net-_M4-Pad3_ eSim_MOS_P
+M3 Net-_M3-Pad1_ Net-_M2-Pad2_ GND GND eSim_MOS_N
+v3 Net-_M4-Pad3_ GND DC
+M5 Net-_M4-Pad2_ Net-_M1-Pad1_ GND GND eSim_MOS_N
+.end

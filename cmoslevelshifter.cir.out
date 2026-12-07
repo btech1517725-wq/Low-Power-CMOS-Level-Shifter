@@ -1,0 +1,33 @@
+.title kicad schematic
+
+* u1 net-_m2-pad2_ plot_v1
+* u2 net-_m3-pad1_ plot_v1
+m4 net-_m3-pad1_ net-_m4-pad2_ net-_m4-pad3_ net-_m4-pad3_ esim_mos_p
+v2 net-_m2-pad2_ gnd pulse(0 1.2 0 1n 1n 10u 20u)
+m1 net-_m1-pad1_ net-_m2-pad2_ gnd gnd esim_mos_n
+v1 net-_v1-pad1_ gnd  dc 1.2
+m2 net-_m1-pad1_ net-_m2-pad2_ net-_v1-pad1_ net-_v1-pad1_ esim_mos_p
+m6 net-_m4-pad2_ net-_m3-pad1_ net-_m4-pad3_ net-_m4-pad3_ esim_mos_p
+m3 net-_m3-pad1_ net-_m2-pad2_ gnd gnd esim_mos_n
+v3 net-_m4-pad3_ gnd  dc 3.3
+m5 net-_m4-pad2_ net-_m1-pad1_ gnd gnd esim_mos_n
+.tran 0.1n 50u
+.model esim_mos_n nmos (level=1 vto=0.7 kp=500u)
+.model esim_mos_p pmos (level=1 vto=-0.7 kp=50u)
+* Control Statements 
+.control
+run
+let vin = v("net-_m2-pad2_")
+let vout = v("net-_m3-pad1_")
+let p_total = -(v("net-_v1-pad1_")*i(v1) + 3.3*i(v3) + vin*i(v2))
+meas tran t_rise TRIG vout VAL=0.33 RISE=1 TARG vout VAL=2.97 RISE=1
+meas tran t_fall TRIG vout VAL=2.97 FALL=1 TARG vout VAL=0.33 FALL=1
+meas tran tplh TRIG vin VAL=0.6 RISE=1 TARG vout VAL=1.65 RISE=1
+meas tran tphl TRIG vin VAL=0.6 FALL=1 TARG vout VAL=1.65 FALL=1
+meas tran p_avg AVG p_total from=0 to=40u
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+plot v(net-_m2-pad2_)
+plot v(net-_m3-pad1_)
+.endc
+.end
