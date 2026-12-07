@@ -1,8 +1,5 @@
 # Low-Power CMOS Level Shifter Design and Performance Analysis using eSim
-![Tool](https://shields.io)
-![Simulator](https://shields.io)
-![Domain](https://shields.io)
-![Status](https://shields.io)
+
 ## 📌 Abstract
 With the continuous scaling of CMOS technology, modern System-on-Chip (SoC) architectures employ multiple supply voltage domains (Multi-\(V_{DD}\)) to optimize power consumption and performance. Interfacing low-voltage digital core logic (\(1.2\text{ V}\)) with high-voltage I/O peripherals (\(3.3\text{ V}\)) requires efficient voltage level translation without introducing static short-circuit current. 
 
