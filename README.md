@@ -95,7 +95,9 @@ All timing and power metrics were extracted directly from Ngspice transient simu
 ![Output Waveform](waveform.png)
 
 ---
+### 3. Ngspice .meas Console Output
 
+![Simulation Results](meas_output.png)
 ## 💡 Key Advantages & Applications
 
 ### Advantages
@@ -120,6 +122,7 @@ All timing and power metrics were extracted directly from Ngspice transient simu
 ├── cmoslevelshifter.cir.out     # Ngspice netlist with MOSFET models & .meas script
 ├── schematic.png                # Complete circuit schematic screenshot
 ├── waveform.png                 # Transient simulation waveform plot
+├── meas_output.png              # Ngspice .meas measurement results 
 └── README.md                    # Project documentation and performance analysis
 ```
 
