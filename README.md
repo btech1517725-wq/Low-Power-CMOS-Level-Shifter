@@ -118,7 +118,7 @@ All timing and power metrics were extracted directly from Ngspice transient simu
 ## 🚀 How to Reproduce the Simulation
 1. Clone this repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/btech1517725-wq/Low-Power-CMOS-Level-Shifter.git
    ```
 2. Open the project folder in **eSim** or launch a terminal in the directory.
 3. Run Ngspice on the netlist file:
