@@ -106,12 +106,11 @@ All timing and power metrics were extracted directly from Ngspice transient simu
 ## 📂 Repository Structure
 ```text
 ├── cmoslevelshifter.kicad_sch   # eSim/KiCad schematic design file
-├── cmoslevelshifter.pro         # Project configuration file
+├── cmoslevelshifter.cir         # Generated circuit netlist
 ├── cmoslevelshifter.cir.out     # Ngspice netlist with MOSFET models & .meas script
 ├── schematic.png                # Complete circuit schematic screenshot
 ├── waveform.png                 # Transient simulation waveform plot
 └── README.md                    # Project documentation and performance analysis
-```
 
 ---
 
